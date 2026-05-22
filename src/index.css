@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-cyber-black: #0a0a0f;
+  --color-cyber-dark: #0d0d1a;
+  --color-cyber-card: rgba(13, 13, 26, 0.8);
+  --color-neon-cyan: #00f0ff;
+  --color-neon-purple: #b829e3;
+  --color-neon-green: #39ff14;
+  --color-neon-red: #ff1744;
+  --color-neon-orange: #ff6d00;
+  --color-neon-blue: #2979ff;
+  --color-neon-pink: #ff2d7b;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0f;
+  color: #e0e0e0;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #00f0ff33;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff66;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(13, 13, 26, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(13, 13, 26, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+/* Neon Glow Effects */
+.neon-text {
+  text-shadow: 0 0 7px #00f0ff, 0 0 10px #00f0ff, 0 0 21px #00f0ff, 0 0 42px #0fa;
+}
+
+.neon-text-purple {
+  text-shadow: 0 0 7px #b829e3, 0 0 10px #b829e3, 0 0 21px #b829e3;
+}
+
+.neon-text-red {
+  text-shadow: 0 0 7px #ff1744, 0 0 10px #ff1744, 0 0 21px #ff1744;
+}
+
+.neon-box {
+  box-shadow: 0 0 5px #00f0ff33, 0 0 15px #00f0ff22, inset 0 0 15px #00f0ff11;
+}
+
+.neon-box-red {
+  box-shadow: 0 0 5px #ff174433, 0 0 15px #ff174422, inset 0 0 15px #ff174411;
+}
+
+.neon-box-green {
+  box-shadow: 0 0 5px #39ff1433, 0 0 15px #39ff1422, inset 0 0 15px #39ff1411;
+}
+
+.neon-box-purple {
+  box-shadow: 0 0 5px #b829e333, 0 0 15px #b829e322, inset 0 0 15px #b829e311;
+}
+
+/* Grid Background */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Scanning Animation */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scan-line {
+  animation: scan 2s linear infinite;
+}
+
+/* Pulse Animation */
+@keyframes pulse-neon {
+  0%, 100% { opacity: 1; box-shadow: 0 0 5px #00f0ff, 0 0 15px #00f0ff33; }
+  50% { opacity: 0.8; box-shadow: 0 0 10px #00f0ff, 0 0 30px #00f0ff55; }
+}
+
+.pulse-neon {
+  animation: pulse-neon 2s ease-in-out infinite;
+}
+
+/* Gradient Border */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #00f0ff, #b829e3, #ff2d7b);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* Typing effect */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s infinite;
+  color: #00f0ff;
+}
+
+/* Float Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Radar Sweep */
+@keyframes radar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.radar-sweep {
+  animation: radar 3s linear infinite;
+}
+
+/* Data Stream */
+@keyframes dataStream {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Hexagon Clip */
+.hex-clip {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Matrix rain columns */
+@keyframes matrix {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
